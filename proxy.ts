@@ -23,7 +23,10 @@ export function proxy(request: NextRequest) {
   if (!target) return NextResponse.next();
   const url = request.nextUrl.clone();
   url.pathname = target;
-  return NextResponse.rewrite(url);
+  // Vercel drops the route handler's Vary on prerendered output; set it here.
+  const response = NextResponse.rewrite(url);
+  response.headers.set('vary', 'Accept');
+  return response;
 }
 
 export const config = {
