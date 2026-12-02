@@ -1,20 +1,9 @@
-import { getPublishedPosts } from 'app/db/blog';
 import { pageMarkdown } from 'app/markdown';
 import { absoluteUrl } from 'app/profile';
 
-export const revalidate = 3600;
-
-export function generateStaticParams() {
-  return [
-    { path: [] },
-    { path: ['about'] },
-    { path: ['work'] },
-    { path: ['contact'] },
-    { path: ['services'] },
-    { path: ['blog'] },
-    ...getPublishedPosts().map((p) => ({ path: ['blog', p.slug] })),
-  ];
-}
+// Rendered per request: Vercel replaces the Vary header on prerendered
+// output, and Markdown negotiation needs `Vary: Accept`.
+export const dynamic = 'force-dynamic';
 
 export async function GET(
   _request: Request,

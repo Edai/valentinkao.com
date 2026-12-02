@@ -14,6 +14,10 @@ const nextConfig = {
     },
   },
   transpilePackages: ['next-mdx-remote'],
+  // The per-request Markdown route reads posts from content/ at runtime.
+  outputFileTracingIncludes: {
+    '/md/[[...path]]': ['./content/**/*'],
+  },
   async redirects() {
     return [
       {
