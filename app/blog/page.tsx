@@ -1,70 +1,59 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Suspense } from 'react';
+import { formatPostDate, getPublishedPosts } from 'app/db/blog';
+import { pageAlternates, person } from 'app/profile';
 import ViewCounter from './view-counter';
-import { getViewsCount } from 'app/db/queries';
-import { getBlogPosts } from 'app/db/blog';
 
-export const metadata = {
+export const revalidate = 3600;
+
+export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Read my thoughts on software development, design, and more.',
+  description: `${person.name} on engineering leadership, AWS and serverless architecture, IoT at scale, and running AI in production.`,
+  alternates: pageAlternates('/blog'),
 };
 
-function convertDate(dateStr: string) {
-  const dateObj = new Date(dateStr);
-
-  const options = { month: 'short', day: 'numeric', year: 'numeric' };
-  return dateObj.toLocaleDateString('en-US', options as any);
-}
-
-export default function BlogPage() {
-  const allBlogs = getBlogPosts();
+export function BlogList({ limit }: { limit?: number }) {
+  const posts = getPublishedPosts();
+  const shown = limit ? posts.slice(0, limit) : posts;
 
   return (
-    <section>
-      <p className="mb-8">
-        This is a collection of ideas, stories, tutorials, and whatever come to
-        my mind. Better sharing them than keeping them into a Notion privately.
-      </p>
-      {allBlogs
-        .filter((post) => post.metadata.publishedAt !== undefined)
-        .filter((post) => post.metadata.publishedAt !== 'YYYY-MM-DD')
-        .filter(
-          (post) =>
-            Date.now() - new Date(post.metadata.publishedAt).getTime() > 0,
-        )
-        .sort((a, b) => {
-          if (
-            new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)
-          ) {
-            return -1;
-          }
-          return 1;
-        })
-        .map((post) => (
-          <Link
-            key={post.slug}
-            className="flex flex-col space-y-1 mb-4"
-            href={`/blog/${post.slug}`}
-          >
-            <div className="w-full flex flex-col">
-              <p className="text-neutral-500 dark:text-neutral-400 text-sm">
-                {convertDate(post.metadata.publishedAt)}
-              </p>
-              <p className="text-neutral-900 dark:text-neutral-100 tracking-tight">
-                {post.metadata.title}
-              </p>
-              <Suspense fallback={<p className="h-6" />}>
-                <Views slug={post.slug} />
-              </Suspense>
-            </div>
-          </Link>
-        ))}
-    </section>
+    <div>
+      {shown.map((post) => (
+        <Link
+          key={post.slug}
+          className="flex flex-col space-y-1 mb-4"
+          href={`/blog/${post.slug}`}
+        >
+          <div className="w-full flex flex-col">
+            <p className="text-neutral-500 dark:text-neutral-400 text-sm">
+              {formatPostDate(post.metadata.publishedAt)}
+            </p>
+            <p className="text-neutral-900 dark:text-neutral-100 tracking-tight">
+              {post.metadata.title}
+            </p>
+            <ViewCounter slug={post.slug} />
+          </div>
+        </Link>
+      ))}
+      {limit && posts.length > limit && (
+        <Link href="/blog" className="text-blue-600 dark:text-blue-400">
+          All {posts.length} posts
+        </Link>
+      )}
+    </div>
   );
 }
 
-async function Views({ slug }: { slug: string }) {
-  let views = await getViewsCount();
-
-  return <ViewCounter allViews={views} slug={slug} />;
+export default function BlogPage() {
+  return (
+    <section>
+      <h1 className="font-bold text-2xl mb-4 tracking-tight">Blog</h1>
+      <p className="mb-8">
+        Notes on leading engineering teams, AWS and serverless architecture,
+        IoT at scale and running AI in production, mostly from things I've
+        shipped or broken.
+      </p>
+      <BlogList />
+    </section>
+  );
 }

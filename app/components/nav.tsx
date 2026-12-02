@@ -13,6 +13,9 @@ const navItems = {
   '/work': {
     name: 'Work',
   },
+  '/services': {
+    name: 'Services',
+  },
   '/contact': {
     name: 'Contact',
   },
@@ -33,9 +36,9 @@ export function Navbar() {
             />
           </Link>
           <div className="flex flex-col">
-            <h1 className="text-xl font-bold dark:text-white">
+            <p className="text-xl font-bold dark:text-white">
               Valentin Kao
-            </h1>
+            </p>
             <nav
               className="flex flex-row items-start relative fade md:overflow-auto  md:relative"
               id="nav"

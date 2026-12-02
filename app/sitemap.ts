@@ -1,15 +1,26 @@
-import { getBlogPosts } from 'app/db/blog';
+import type { MetadataRoute } from 'next';
+import { getPublishedPosts } from 'app/db/blog';
+import { absoluteUrl } from 'app/profile';
 
-export default async function sitemap() {
-  const blogs = getBlogPosts().map((post) => ({
-    url: `https://valentinkao.com/blog/${post.slug}`,
+export const revalidate = 3600;
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getPublishedPosts();
+  const latest = posts[0]?.metadata.publishedAt;
+
+  const pages: MetadataRoute.Sitemap = [
+    { url: absoluteUrl('/'), lastModified: latest },
+    { url: absoluteUrl('/about') },
+    { url: absoluteUrl('/work') },
+    { url: absoluteUrl('/services') },
+    { url: absoluteUrl('/contact') },
+    { url: absoluteUrl('/blog'), lastModified: latest },
+  ];
+
+  const blogs: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: absoluteUrl(`/blog/${post.slug}`),
     lastModified: post.metadata.publishedAt,
   }));
 
-  const routes = ['', '/blog', '/about', '/work', 'contact'].map((route) => ({
-    url: `https://www.valentinkao.com${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
-  }));
-
-  return [...routes, ...blogs];
+  return [...pages, ...blogs];
 }

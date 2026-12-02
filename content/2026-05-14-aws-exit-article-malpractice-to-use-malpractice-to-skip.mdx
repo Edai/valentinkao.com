@@ -1,0 +1,22 @@
+---
+title: "An AWS User Got Suspended for Benchmarking Last Week. Most \"Exit AWS\" Posts Miss the Same Thing."
+publishedAt: '2026-05-14'
+summary: "I just stumbled on this article from May 8: \"I returned to AWS and was reminded hard.\" Andrew Stuart got his AWS account suspended for benchmarking on a high..."
+---
+
+I just stumbled on this article from May 8: "I returned to AWS and was reminded hard." Andrew Stuart got his AWS account suspended for benchmarking on a high-capacity EC2 instance. The suspension killed his business email.
+
+His criticisms land. Data egress at 9 cents per GB. IAM that AWS now ships an AI tool to interpret. The free AWS Support that's a black box when you actually need it. Ten years in, still no usable spending cap.
+
+Ten years building on AWS. A good IAM config that costs a weekend. Your console.log that CloudWatch bills outgrowing Lambda bills. Every paper cut he describes, I've debugged. I've also cut a client's DynamoDB costs by 70%. The depth that makes AWS painful is the same depth that makes the savings possible.
+
+His read: leave AWS.
+
+My read: know which AWS services are worth the friction. WorkMail is bad enough AWS itself is shutting it down March 2027 - running your business email on a dying product is a self-inflicted wound. For example, I believe API Gateway + Lambda + DynamoDB for a scalable backend is a different conversation entirely.
+
+The pattern I see across ten years: the services worth using are the ones AWS still invests in. The painful ones are the ones AWS abandoned - WorkMail, Pinpoint, or even Elasticache priced ridiculously above vanilla Redis.
+
+Most "exit AWS" posts treat the platform as one thing. It isn't. The services that hurt you aren't the ones you chose. They're the ones AWS forgot.
+
+https://fourlightyears.blogspot.com/2026/05/i-returned-to-aws-and-was-reminded-hard.html
+

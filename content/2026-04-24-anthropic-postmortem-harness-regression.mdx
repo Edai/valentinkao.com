@@ -12,7 +12,7 @@ Anthropic just published the postmortem. Three bugs, two in the layer I couldn't
 
 - Bug 2 (March 26): a thinking cache meant to clear once on idle sessions cleared every turn instead. Claude kept executing tasks while forgetting why it picked them. Fixed April 10, v2.1.101.
 
-- Bug 3 (April 16): a new system prompt capped responses. "Keep text between tool calls to <=25 words. Keep final responses to <=100 words." 3% drop on Anthropic's own eval suite for both Opus 4.6 and 4.7. Reverted April 20.
+- Bug 3 (April 16): a new system prompt capped responses. "Keep text between tool calls to &lt;=25 words. Keep final responses to &lt;=100 words." 3% drop on Anthropic's own eval suite for both Opus 4.6 and 4.7. Reverted April 20.
  
 
 The API wasn't affected. Only Claude Code, the Agent SDK, and Cowork.

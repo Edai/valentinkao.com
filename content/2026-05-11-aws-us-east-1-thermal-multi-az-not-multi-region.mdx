@@ -1,0 +1,34 @@
+---
+title: "AWS Lost an Availability Zone to Overheating on May 7. Multi-AZ Stopped Being Enough."
+publishedAt: '2026-05-11'
+summary: "AWS lost an availability zone to overheating on May 7. Coinbase: 7 hours down. CME and FanDuel hit too. The thing that hurt them: 6 \"global\" AWS services rou..."
+---
+
+AWS lost an availability zone to overheating on May 7. Coinbase: 7 hours down. CME and FanDuel hit too. The thing that hurt them: 6 "global" AWS services route their control plane through us-east-1.
+
+What hit use1-az4:
+
+- 5:25pm PDT. Cooling failed. Power dropped.
+- EC2 and EBS hardware impaired for ~17 hours.
+- AWS recovery: "slower than originally anticipated".
+
+After the incident I ran three checks on my own stacks to see what was exposed:
+
+- Route 53 health checks - which ones sit in the affected region.
+- IAM policies - which ones reference us-east-1 ARNs directly.
+- ACM certificates - which ones were issued there.
+
+The reason: IAM. STS. CloudFront. Route 53. ACM. DynamoDB Global Tables. They route their control plane through us-east-1, even when your application runs in Frankfurt or Tokyo. Single-region failure modes hide inside global APIs.
+
+Multi-AZ is not multi-region. And "multi-region" is not multi-region if your control plane is in us-east-1.
+
+On the IoT backend I ran for a connected-device platform serving 2M devices, the failover plan looked clean on paper. DynamoDB Global Tables data, automated DNS swap, the whole story. The Route 53 health checks doing the swap? All in us-east-1. The diagram was multi-region. The control path wasn't.
+
+The cost of true multi-region is real. So is the cost of ignoring control-plane geography. Both are decisions. Most teams make them by accident.
+
+Multi-AZ was the answer for a decade. After Thursday it's the floor, not the ceiling.
+
+Resilience is what happens during the failure you didn't simulate, not the diagram you drew.
+
+Link in comments.
+

@@ -6,20 +6,24 @@ import { Navbar } from './components/nav';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { SandpackCSS } from './blog/[slug]/sandpack';
+import { JsonLd } from './components/json-ld';
+import { BASE_URL, person } from './profile';
+import { graph, mirioNode, personNode, websiteNode } from './structured-data';
 
-const name = 'Valentin Kao';
-const description = 'Developer, Software Engineer, Solopreneur, Freelance';
+const name = person.name;
+const title = `${person.name}, ${person.headline}`;
+const description = person.metaDescription;
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.valentinkao.com'),
+  metadataBase: new URL(BASE_URL),
   title: {
-    default: name,
+    default: title,
     template: '%s | ' + name,
   },
   description,
   openGraph: {
-    title: name,
+    title,
     description,
-    url: 'https://www.valentinkao.com',
+    url: BASE_URL,
     siteName: name,
     locale: 'en_US',
     type: 'website',
@@ -60,11 +64,26 @@ export default function RootLayout({
     >
       <head>
         <SandpackCSS />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={`${name}'s blog`}
+          href="/feed.xml"
+        />
+        <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+        <JsonLd data={graph(websiteNode, personNode, mirioNode)} />
       </head>
       <body className="antialiased max-w-2xl mb-40 flex flex-col md:flex-row mx-4 mt-8 lg:mx-auto">
         <main className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
           <Navbar />
           {children}
+          <footer className="mt-16 text-sm text-neutral-500 dark:text-neutral-400">
+            <a href="/feed.xml">RSS</a>
+            {' · '}
+            <a href="/llms.txt">llms.txt</a>
+            {' · '}
+            <a href="/sitemap.xml">Sitemap</a>
+          </footer>
           <Analytics />
           <SpeedInsights />
         </main>

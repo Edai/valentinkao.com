@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-OBSIDIAN_DIR="/Users/valentin.kao/Library/Mobile Documents/iCloud~md~obsidian/Documents/knowledge/socials/linkedin_posts/posts"
+OBSIDIAN_DIR="/Users/valentin.kao/Library/Mobile Documents/iCloud~md~obsidian/Documents/knowledge/brand/socials/linkedin_posts/posts"
 CONTENT_DIR="$(cd "$(dirname "$0")" && pwd)/content"
 
 SKIP_FILES=("template.md")
@@ -62,6 +62,13 @@ generate_summary() {
   echo "$first_line"
 }
 
+# MDX reads "<" as the start of a JSX tag, so "<=25 words" breaks the build
+# (and 500s the page). Escape any "<" that doesn't open a real tag.
+escape_mdx() {
+  local body="$1"
+  echo "$body" | sed -E 's/<([^A-Za-z\/!])/\&lt;\1/g'
+}
+
 trim_leading_blank_lines() {
   local body="$1"
   echo "$body" | sed '/./,$!d'
@@ -113,6 +120,7 @@ for filepath in "$OBSIDIAN_DIR"/*.md; do
   body=$(extract_body "$raw_content")
   body=$(strip_hashtag_lines "$body")
   body=$(strip_section_headers "$body")
+  body=$(escape_mdx "$body")
   body=$(trim_leading_blank_lines "$body")
   body=$(trim_trailing_blank_lines "$body")
 

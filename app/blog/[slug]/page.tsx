@@ -1,12 +1,23 @@
 import type { Metadata } from 'next';
-import { Suspense, cache } from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CustomMDX } from 'app/components/mdx';
-import { getViewsCount } from 'app/db/queries';
-import { getBlogPosts } from 'app/db/blog';
+import { JsonLd } from 'app/components/json-ld';
+import { formatPostDate, getBlogPosts } from 'app/db/blog';
+import { absoluteUrl, markdownPath, person } from 'app/profile';
+import { blogPostingNode, graph } from 'app/structured-data';
 import ViewCounter from '../view-counter';
-import { increment } from 'app/db/actions';
-import { unstable_noStore as noStore } from 'next/cache';
+import { RelativeAge } from './relative-age';
+
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return getBlogPosts().map((post) => ({ slug: post.slug }));
+}
+
+function findPost(slug: string) {
+  return getBlogPosts().find((post) => post.slug === slug);
+}
 
 export async function generateMetadata({
   params,
@@ -14,75 +25,37 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata | undefined> {
   const { slug } = await params;
-  let post = getBlogPosts().find((post) => post.slug === slug);
+  const post = findPost(slug);
   if (!post) {
     return;
   }
 
-  let {
-    title,
-    publishedAt: publishedTime,
-    summary: description,
-    image,
-  } = post.metadata;
-  let ogImage = image
-    ? `https://valentinkao.com${image}`
-    : `https://valentinkao.com/og?title=${title}`;
+  const { title, publishedAt: publishedTime, summary: description } =
+    post.metadata;
+  const path = `/blog/${post.slug}`;
 
   return {
     title,
     description,
+    authors: [{ name: person.name, url: absoluteUrl('/about') }],
+    alternates: {
+      canonical: path,
+      types: { 'text/markdown': markdownPath(path) },
+    },
     openGraph: {
       title,
       description,
       type: 'article',
       publishedTime,
-      url: `https://valentinkao.com/blog/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
+      authors: [absoluteUrl('/about')],
+      url: absoluteUrl(path),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [ogImage],
     },
   };
-}
-
-function formatDate(date: string) {
-  noStore();
-  let currentDate = new Date().getTime();
-  if (!date.includes('T')) {
-    date = `${date}T00:00:00`;
-  }
-  let targetDate = new Date(date).getTime();
-  let timeDifference = Math.abs(currentDate - targetDate);
-  let daysAgo = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
-  
-  let fullDate = new Date(date).toLocaleString('en-us', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  });
-
-  if (daysAgo < 1) {
-    return 'Today';
-  } else if (daysAgo < 7) {
-    return `${fullDate} (${daysAgo}d ago)`;
-  } else if (daysAgo < 30) {
-    const weeksAgo = Math.floor(daysAgo / 7)
-    return `${fullDate} (${weeksAgo}w ago)`;
-  } else if (daysAgo < 365) {
-    const monthsAgo = Math.floor(daysAgo / 30)
-    return `${fullDate} (${monthsAgo}mo ago)`;
-  } else {
-    const yearsAgo = Math.floor(daysAgo / 365)
-    return `${fullDate} (${yearsAgo}y ago)`;
-  }
 }
 
 export default async function Blog({
@@ -91,7 +64,7 @@ export default async function Blog({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  let post = getBlogPosts().find((post) => post.slug === slug);
+  const post = findPost(slug);
 
   if (!post) {
     notFound();
@@ -99,52 +72,42 @@ export default async function Blog({
 
   return (
     <section>
-      <script
-        type="application/ld+json"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            headline: post.metadata.title,
-            datePublished: post.metadata.publishedAt,
-            dateModified: post.metadata.publishedAt,
-            description: post.metadata.summary,
-            image: post.metadata.image
-              ? `https://valentinkao.com${post.metadata.image}`
-              : `https://valentinkao.com/og?title=${post.metadata.title}`,
-            url: `https://valentinkao.com/blog/${post.slug}`,
-            author: {
-              '@type': 'Person',
-              name: 'Valentin Kao',
-            },
+      <JsonLd
+        data={graph(
+          blogPostingNode({
+            slug: post.slug,
+            title: post.metadata.title,
+            summary: post.metadata.summary,
+            publishedAt: post.metadata.publishedAt,
           }),
-        }}
+        )}
       />
       <h1 className="title font-medium text-2xl max-w-[650px]">
         {post.metadata.title}
       </h1>
       <div className="flex justify-between items-center mt-2 mb-8 text-sm max-w-[650px]">
-        <Suspense fallback={<p className="h-5" />}>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            {formatDate(post.metadata.publishedAt)}
-          </p>
-        </Suspense>
-        <Suspense fallback={<p className="h-5" />}>
-          <Views slug={post.slug} />
-        </Suspense>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          <time dateTime={post.metadata.publishedAt.slice(0, 10)}>
+            {formatPostDate(post.metadata.publishedAt)}
+          </time>
+          <RelativeAge date={post.metadata.publishedAt} />
+          {' · '}
+          <Link href="/about">{person.name}</Link>
+        </p>
+        <ViewCounter slug={post.slug} track />
       </div>
       <article className="prose prose-quoteless prose-neutral dark:prose-invert">
         <CustomMDX source={post.content} />
       </article>
+      <aside className="mt-12 pt-6 border-t border-neutral-200 dark:border-neutral-800 text-sm text-neutral-600 dark:text-neutral-400 max-w-[650px]">
+        <p>
+          Written by <Link href="/about">{person.name}</Link>,{' '}
+          {person.headline.toLowerCase()} in Hong Kong. I lead engineering on
+          products where the business logic is the hard part: FinTech, IoT at
+          2M-device scale and production AI.{' '}
+          <Link href="/contact">Get in touch</Link>.
+        </p>
+      </aside>
     </section>
   );
-}
-
-let incrementViews = cache(increment);
-
-async function Views({ slug }: { slug: string }) {
-  let views = await getViewsCount();
-  incrementViews(slug);
-  return <ViewCounter allViews={views} slug={slug} />;
 }

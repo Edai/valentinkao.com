@@ -20,6 +20,7 @@ function parseFrontmatter(fileContent: string) {
     let [key, ...valueArr] = line.split(': ');
     let value = valueArr.join(': ').trim();
     value = value.replace(/^['"](.*)['"]$/, '$1'); // Remove quotes
+    value = value.replace(/\\"/g, '"'); // Unescape \" written by pull-obsidian.sh
     metadata[key.trim() as keyof Metadata] = value;
   });
 
@@ -69,4 +70,23 @@ function getMDXData(dir) {
 
 export function getBlogPosts() {
   return getMDXData(path.join(process.cwd(), 'content'));
+}
+
+export type BlogPost = ReturnType<typeof getBlogPosts>[number];
+
+// Published posts, newest first.
+export function getPublishedPosts(): BlogPost[] {
+  return getBlogPosts().sort((a, b) =>
+    b.metadata.publishedAt.localeCompare(a.metadata.publishedAt),
+  );
+}
+
+export function formatPostDate(date: string): string {
+  const ymd = date.slice(0, 10);
+  return new Date(`${ymd}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 }

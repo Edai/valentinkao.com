@@ -148,7 +148,7 @@ function createHeading(level) {
 }
 
 let components = {
-  h1: createHeading(1),
+  h1: createHeading(2), // the post title is the page's only h1
   h2: createHeading(2),
   h3: createHeading(3),
   h4: createHeading(4),

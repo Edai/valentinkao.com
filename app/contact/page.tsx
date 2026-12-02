@@ -1,29 +1,13 @@
-export default function Page() {
-  const socials = [
-    { name: 'Email', url: 'mailto:me@valentinkao.com' },
-    { name: 'Twitter', url: 'https://twitter.com/kaovalentin' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/valentinkao' },
-    { name: 'GitHub', url: 'https://www.github.com/Edai' },
-    { name: 'Company', url: 'https://www.miriotech.com' },
-  ];
+import type { Metadata } from 'next';
+import { ContactContent } from 'app/components/contact-content';
+import { pageAlternates, person } from 'app/profile';
 
-  return (
-    <section>
-      <p className="prose prose-neutral dark:prose-invert">
-        {socials.map((social, index) => (
-          <span key={index}>
-            <a
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:no-underline"
-            >
-              {social.name}
-            </a>
-            {index < socials.length - 1 && ' | '}
-          </span>
-        ))}
-      </p>
-    </section>
-  );
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: `Contact ${person.name}, ${person.headline} in Hong Kong. Projects, fractional CTO work, and CTO or Head of Engineering roles.`,
+  alternates: pageAlternates('/contact'),
+};
+
+export default function Page() {
+  return <ContactContent />;
 }

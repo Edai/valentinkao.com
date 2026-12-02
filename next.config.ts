@@ -14,16 +14,20 @@ const nextConfig = {
     },
   },
   transpilePackages: ['next-mdx-remote'],
-  headers() {
+  async redirects() {
     return [
       {
-        source: '/(.*)',
-        headers: securityHeaders,
+        source: '/blog/2026-04-02-cognitive-dark-forest-open-source',
+        destination: '/blog/2026-04-03-cognitive-dark-forest-open-source',
+        permanent: true,
       },
-    ];
-  },
-  redirects() {
-    return [
+      {
+        source: '/blog/2026-04-03-claude-code-auto-mode-permission-model',
+        destination: '/blog/2026-04-04-claude-code-auto-mode-permission-model',
+        permanent: true,
+      },
+      { source: '/collections', destination: '/', permanent: true },
+      { source: '/launch-readiness', destination: '/services', permanent: true },
       {
         // NFC tag target: never cached by phones, so the destination can change without rewriting the tag
         source: '/hi',
@@ -31,6 +35,14 @@ const nextConfig = {
           ? 'https://www.instagram.com/valentin.kao/'
           : 'https://www.linkedin.com/in/valentinkao/',
         permanent: false,
+      },
+    ];
+  },
+  headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: securityHeaders,
       },
     ];
   },
