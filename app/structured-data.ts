@@ -25,7 +25,15 @@ export const personNode: JsonLdNode = {
     addressLocality: 'Hong Kong',
     addressCountry: 'HK',
   },
-  worksFor: { '@id': MIRIO_ID },
+  worksFor: [
+    { '@id': MIRIO_ID },
+    {
+      '@type': 'Organization',
+      name: 'novatraqr',
+      url: 'https://www.novatraqr.com/en',
+      parentOrganization: { '@type': 'Organization', name: 'Garance Group' },
+    },
+  ],
   affiliation: {
     '@type': 'CollegeOrUniversity',
     name: 'HKUST Business School',

@@ -10,7 +10,7 @@ import KonvoyImage from '../../public/images/projects/konvoy.png';
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    "Production systems Valentin Kao built and led: UnaConnect IoT middleware at 2M devices, Cagn'Up FinTech payments, DealBreaker AI extraction, GitReviewed and Infodeck Sage.",
+    "Production systems Valentin Kao built, led or contributed to: UnaConnect IoT middleware at 2M devices, Cagn'Up FinTech payments, DealBreaker AI extraction, GitReviewed and Infodeck Sage.",
   alternates: pageAlternates('/work'),
 };
 
@@ -30,7 +30,7 @@ export default function Page() {
     <section>
       <h1 className="font-bold text-2xl mb-4 tracking-tight">Work</h1>
       <p className="mb-8">
-        Production systems I've built and led, from IoT platforms at 2M-device
+        Production systems I've built, led or contributed to, from IoT platforms at 2M-device
         scale to AI voice agents and FinTech apps handling real money.
       </p>
 

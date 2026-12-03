@@ -14,7 +14,7 @@ Abstract every LLM call behind an interface. No hardcoded model IDs. No vendor l
 When a new model drops, one config change. When a model gets deprecated, same thing. No code rewrite.
 
 On a separate project, a code review tool, I took it further. Multi-LLM routing by task complexity. Syntax checks go to a lighter model. Complex logic review goes to the heavy hitter.  
-Result: 40% cost reduction. Same quality.
+Result: the simple checks run on a cheaper model, and only complex logic pays for the heavy one.
 
 Still hardcoding model IDs across your codebase? That's not stability. That's technical debt with a countdown timer.
 
