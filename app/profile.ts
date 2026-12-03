@@ -33,9 +33,9 @@ export const person = {
   bookingUrl: 'https://calendly.com/valentin-kao-miriotech/30min',
   // One sentence an assistant can quote as-is.
   definition:
-    'Valentin Kao is a French tech lead and solutions architect based in Hong Kong who leads engineering on products where the business logic is the hard part: payments, regulated finance, IoT fleets at 2M-device scale and production AI.',
+    'Valentin Kao is a French tech lead and solutions architect based in Hong Kong who builds products where the business logic is the hard part: payments, regulated finance, IoT fleets at 2M-device scale and production AI.',
   metaDescription:
-    'Tech lead and solutions architect in Hong Kong. I lead engineering on products where the business logic is the hard part: FinTech, IoT at 2M devices, production AI.',
+    'Tech lead and solutions architect in Hong Kong. I build products where the business logic is the hard part: FinTech, IoT at 2M devices, production AI.',
   sameAs: [
     'https://www.linkedin.com/in/valentinkao',
     'https://github.com/Edai',
@@ -45,8 +45,8 @@ export const person = {
 };
 
 export const intro: string[] = [
-  "I'm Valentin Kao, a French tech lead and solutions architect based in Hong Kong. I lead engineering on products where the business rules are the hard part: payments and money movement, regulated retirement savings, IoT fleets at 2M devices, and AI and voice systems in production.",
-  "Over ten years I went from first engineer to building and leading a team of 6 engineers at UnaBiz, owned a platform roadmap with the CEO at Infodeck, and designed FinTech and InsurTech backends for the Garance group. I read the regulation, the contract and the ledger before I draw the architecture, because that's where the expensive mistakes hide.",
+  "I'm Valentin Kao, a French tech lead and solutions architect based in Hong Kong. I build products where the business rules are the hard part: payments and money movement, regulated retirement savings, IoT fleets at 2M devices, and AI and voice systems in production.",
+  "Over ten years I went from first engineer to building and leading a team of 6 engineers at UnaBiz, owned a platform roadmap with the CEO at Infodeck, and built FinTech and InsurTech backends for Garance Group. I read the regulation, the contract and the ledger before I draw the architecture, because that's where the expensive mistakes hide.",
   "I run Mirio Technologies, a Hong Kong engineering studio, and I'm studying for an MBA at HKUST to sharpen the business side of the job. Through Mirio I work with a few companies at a time, as a fractional CTO or technical partner. For the right product, one where the business problems are hard, I'll consider a CTO or Head of Engineering role.",
 ];
 
@@ -88,22 +88,15 @@ export const experience: Role[] = [
     url: 'https://www.miriotech.com',
     period: '2024 to present',
     summary:
-      'Hong Kong engineering studio: backend, cloud and AI delivery, fractional CTO and architecture work for startups and scale-ups in Europe and Asia.',
+      'Hong Kong engineering studio: backend, cloud and AI delivery, fractional CTO and architecture work for startups and scale-ups in Europe and Asia, including real-time AI and voice backends (LiveKit voice agents, multi-provider LLM routing), load testing and security reviews.',
   },
   {
     title: 'Senior Software Engineer',
-    company: 'Novatraqr (Garance group)',
+    company: 'novatraqr (Garance Group)',
     url: 'https://www.novatraqr.com/en',
     period: '2026 to present',
     summary:
-      'Banking and insurance platform consultancy in Luxembourg and Paris. Backend on Garance\'s mandatory retirement-savings (PER) platform: domain modeling, financial calculations, regulatory reporting and AWS serverless (Lambda, DynamoDB, Step Functions).',
-  },
-  {
-    title: 'Senior Software Engineer',
-    company: 'SprintMob',
-    period: '2024 to present',
-    summary:
-      'Real-time AI and voice backends: NestJS, WebSockets, LiveKit voice agents, OpenAI and ElevenLabs, multi-provider routing.',
+      'Banking and insurance platform consultancy in Luxembourg and Paris. Backend on Garance\'s mandatory retirement-savings (PER) platform since 2024, moved over from Germen in July 2026: domain modeling, financial calculations, regulatory reporting and AWS serverless (Lambda, DynamoDB, Step Functions, SAM).',
   },
   {
     title: 'Founder',
@@ -111,15 +104,15 @@ export const experience: Role[] = [
     url: 'https://www.gitreviewed.com',
     period: '2025 to present',
     summary:
-      'AI code review SaaS where you review under your own name. Multi-LLM routing at 40% lower cost than a single provider.',
+      'AI code review SaaS where you review under your own name. Multi-model reviews through OpenRouter; diffs are never stored.',
   },
   {
     title: 'Senior Software Engineer',
-    company: 'Germen / Garance group',
+    company: 'Germen (Garance Group)',
     url: 'https://www.germen.io',
     period: '2024 to 2026',
     summary:
-      "Lead backend engineer on Cagn'Up: payments with reserve, charge and confirm steps, compensating refunds, a cashback ledger and KYC. Also DealBreaker, AI extraction of investment documents. NestJS, ECS Fargate, Terraform.",
+      "Backend on Garance's PER platform (AWS SAM), then moved to novatraqr. Lead backend engineer on Cagn'Up for Salva, a Garance Group company: payments with reserve, charge and confirm steps, compensating refunds, a cashback ledger and KYC (NestJS, ECS Fargate, Terraform). Contributed to DealBreaker, AI extraction of investment documents.",
   },
   {
     title: 'Principal Software Engineer',
@@ -130,12 +123,12 @@ export const experience: Role[] = [
       'Led 4 engineers and owned the roadmap with the CEO and PM. Cut the AWS bill by 60%, made releases 70% faster and shipped Sage, an AI assistant on Amazon Bedrock.',
   },
   {
-    title: 'Tech Lead',
+    title: 'Software Engineering Lead',
     company: 'UnaBiz',
     url: 'https://unabiz.com',
     period: '2019 to 2023',
     summary:
-      'Built UnaConnect from scratch, IoT middleware for 2M devices at 500+ requests per second. Grew and led a team of 6 engineers and took the platform through ISO 27001.',
+      'Built UnaConnect from scratch, IoT middleware for 2M devices at 500+ requests per second. Grew and led a team of 6 engineers and led the engineering work for UnaBiz\'s ISO/IEC 27001 certification (scope: UnaConnect).',
   },
 ];
 
@@ -194,8 +187,8 @@ export const education: { degree: string; school: string; note?: string }[] = [
 ];
 
 export const credentials: string[] = [
-  'AWS Certified Solutions Architect – Associate',
-  'Inventor on a granted IoT patent',
+  'AWS Certified Solutions Architect – Associate (2025)',
+  'Co-inventor on 3 patent filings in Taiwan, 1 granted',
 ];
 
 export type Project = {
@@ -226,7 +219,7 @@ export const projects: Project[] = [
   {
     name: "Cagn'Up",
     type: 'FinTech',
-    company: 'Germen / Garance group',
+    company: 'Salva (Garance Group), via Germen',
     link: 'https://play.google.com/store/apps/details?id=com.cagnotte.garance',
     description:
       'FinTech mobile app handling real money. NestJS monorepo backend with 14+ shared libraries, PayPlug payments with KYC verification, gift card fulfillment and a cashback system. ECS Fargate, Aurora Serverless v2, Terraform + Terragrunt.',
@@ -234,7 +227,7 @@ export const projects: Project[] = [
   {
     name: 'Mandatory PER platform',
     type: 'Retirement savings',
-    company: 'Novatraqr, for Garance',
+    company: 'novatraqr, for Garance Group',
     link: 'https://www.novatraqr.com/en',
     description:
       'Group retirement-savings platform, front to back: onboarding, employee, employer and broker portals, contributions, withdrawals, transfers and DSN payroll reporting, on AWS. I work on the backend: domain modeling, financial calculations and regulatory reporting.',
@@ -242,10 +235,10 @@ export const projects: Project[] = [
   {
     name: 'DealBreaker',
     type: 'AI data extraction',
-    company: 'Germen / Garance group',
-    link: 'https://dealbreaker.germen.io',
+    company: 'Germen (Garance Group)',
+    link: 'https://www.novatraqr.com/en/products/dealbreaker',
     description:
-      'AI-powered data extraction for French investment portfolio documents. Test-driven: expected outputs defined first, prompts iterated until the tests passed. FastAPI + Google Gemini, compliance-grade accuracy across 6+ financial institutions.',
+      'AI-powered data extraction for French investment portfolio documents, which I contributed to. Test-driven: expected outputs defined first, prompts iterated until the tests passed. FastAPI + Google Gemini, tested on documents from AXA, BNP Paribas and Generali.',
   },
   {
     name: 'GitReviewed',
@@ -253,7 +246,7 @@ export const projects: Project[] = [
     company: 'Mirio Technologies',
     link: 'https://www.gitreviewed.com',
     description:
-      'AI code review SaaS. Multi-LLM aggregation delivers reviews at 40% lower cost than a single provider, and you review under your own name instead of a generic bot. Next.js, OpenRouter, multi-model routing.',
+      'AI code review SaaS: multi-model reviews through OpenRouter, diffs never stored, access tokens encrypted with AES-256, and you review under your own name instead of a generic bot. Next.js, Clerk, Stripe, Vercel.',
   },
   {
     name: 'Infodeck Sage',
@@ -278,6 +271,7 @@ export const contact = {
     `The fastest way to reach me is email: ${person.email}. You can also book a 30-minute call.`,
     'Write to me about a project, a fractional CTO engagement, or a CTO or Head of Engineering role. See the services page for what Mirio delivers.',
     "I'm in Hong Kong (HKT, UTC+8), which covers the APAC working day and overlaps with European mornings. I work in English and French, and speak conversational Mandarin.",
+    'Available for new work from January 2027.',
   ],
   links: [
     { name: 'Email', url: `mailto:${person.email}` },

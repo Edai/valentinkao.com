@@ -102,7 +102,7 @@ export default async function Blog({
       <aside className="mt-12 pt-6 border-t border-neutral-200 dark:border-neutral-800 text-sm text-neutral-600 dark:text-neutral-400 max-w-[650px]">
         <p>
           Written by <Link href="/about">{person.name}</Link>,{' '}
-          {person.headline.toLowerCase()} in Hong Kong. I lead engineering on
+          {person.headline.toLowerCase()} in Hong Kong. I build
           products where the business logic is the hard part: FinTech, IoT at
           2M-device scale and production AI.{' '}
           <Link href="/contact">Get in touch</Link>.

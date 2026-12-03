@@ -24,7 +24,7 @@ export const services: Service[] = [
     name: 'AI in production',
     summary:
       'Voice agents, LLM features and AI assistants, built to run reliably and at a cost you can predict.',
-    proof: 'Production voice agents, an AI assistant for facilities management, and AI code review at 40% lower cost.',
+    proof: 'Production voice agents, an AI assistant for facilities management, and AI code review with multi-model routing.',
   },
   {
     name: 'Load testing and QA',
